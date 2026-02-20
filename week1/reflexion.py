@@ -1,10 +1,52 @@
 import os
 import re
+import requests
 from typing import Callable, List, Tuple
 from dotenv import load_dotenv
-from ollama import chat
 
 load_dotenv()
+
+# Kimi API configuration
+KIMI_API_KEY = os.getenv("KIMI_API_KEY")
+if not KIMI_API_KEY:
+    raise ValueError("KIMI_API_KEY not found. Please set it in .env file or environment variable.")
+KIMI_API_URL = "https://api.moonshot.cn/v1/chat/completions"
+KIMI_MODEL = "kimi-latest"
+
+
+def chat(model, messages, options=None):
+    """Compatible chat function using Kimi API."""
+    headers = {
+        "Authorization": f"Bearer {KIMI_API_KEY}",
+        "Content-Type": "application/json"
+    }
+    
+    formatted_messages = []
+    for msg in messages:
+        formatted_messages.append({
+            "role": msg["role"],
+            "content": msg["content"]
+        })
+    
+    payload = {
+        "model": KIMI_MODEL,
+        "messages": formatted_messages,
+        "temperature": options.get("temperature", 0.2) if options else 0.2,
+    }
+    
+    response = requests.post(KIMI_API_URL, headers=headers, json=payload, timeout=120)
+    response.raise_for_status()
+    data = response.json()
+    
+    class Message:
+        def __init__(self, content):
+            self.content = content
+    
+    class Response:
+        def __init__(self, content):
+            self.message = Message(content)
+    
+    return Response(data["choices"][0]["message"]["content"])
 
 NUM_RUNS_TIMES = 1
 
@@ -81,7 +123,7 @@ def evaluate_function(func: Callable[[str], bool]) -> Tuple[bool, List[str]]:
 
 def generate_initial_function(system_prompt: str) -> str:
     response = chat(
-        model="llama3.1:8b",
+        model=KIMI_MODEL,
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": "Provide the implementation now."},
@@ -108,7 +150,7 @@ def apply_reflexion(
     reflection_context = build_context(prev_code, failures)
     print(f"REFLECTION CONTEXT: {reflection_context}, {reflexion_prompt}")
     response = chat(
-        model="llama3.1:8b",
+        model=KIMI_MODEL,
         messages=[
             {"role": "system", "content": reflexion_prompt},
             {"role": "user", "content": reflection_context},

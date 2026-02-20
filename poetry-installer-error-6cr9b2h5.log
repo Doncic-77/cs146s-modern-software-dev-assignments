@@ -1,0 +1,20 @@
+Collecting poetry==2.3.2
+  Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='127.0.0.1', port=7890): Read timed out. (read timeout=15)",)': http://mirrors.cloud.aliyuncs.com/pypi/simple/poetry/
+  Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='127.0.0.1', port=7890): Read timed out. (read timeout=15)",)': http://mirrors.cloud.aliyuncs.com/pypi/simple/poetry/
+  Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='127.0.0.1', port=7890): Read timed out. (read timeout=15)",)': http://mirrors.cloud.aliyuncs.com/pypi/simple/poetry/
+  Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='127.0.0.1', port=7890): Read timed out. (read timeout=15)",)': http://mirrors.cloud.aliyuncs.com/pypi/simple/poetry/
+  Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='127.0.0.1', port=7890): Read timed out. (read timeout=15)",)': http://mirrors.cloud.aliyuncs.com/pypi/simple/poetry/
+  Could not find a version that satisfies the requirement poetry==2.3.2 (from versions: )
+No matching distribution found for poetry==2.3.2
+You are using pip version 9.0.3, however version 26.0.1 is available.
+You should consider upgrading via the 'pip install --upgrade pip' command.
+
+Traceback:
+
+  File "<stdin>", line 937, in main
+  File "<stdin>", line 574, in run
+  File "<stdin>", line 596, in install
+  File "<stdin>", line 699, in install_poetry
+  File "<stdin>", line 389, in pip
+  File "<stdin>", line 386, in python
+  File "<stdin>", line 381, in run
